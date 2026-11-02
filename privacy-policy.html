@@ -4,120 +4,490 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tessera Privacy Policy</title>
+<meta name="description" content="What data the Tessera habit- and event-logging app handles, where it is stored, how long it is kept, and how to delete it. Local-first; sync is optional; no ads and no data sales.">
+<meta name="robots" content="index, follow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F9F5FE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C0815" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://thesimplegenius.github.io/tessera-legal/privacy-policy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tessera">
+<meta property="og:title" content="Tessera Privacy Policy">
+<meta property="og:description" content="Local-first. Sync is optional. Usage analytics, never content. No ads, no data sales.">
+<meta property="og:url" content="https://thesimplegenius.github.io/tessera-legal/privacy-policy.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' rx='224' fill='%23140D1F'/%3E%3Crect x='133' y='133' width='361' height='361' rx='40' fill='%23302052'/%3E%3Crect x='531' y='133' width='361' height='361' rx='40' fill='%235F3FA7'/%3E%3Crect x='133' y='531' width='361' height='361' rx='40' fill='%235F3FA7'/%3E%3Crect x='560' y='560' width='330' height='330' rx='60' fill='%23C4B5FD' transform='rotate(9 725 725)'/%3E%3C/svg%3E">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://thesimplegenius.github.io/tessera-legal/privacy-policy.html",
+  "url": "https://thesimplegenius.github.io/tessera-legal/privacy-policy.html",
+  "name": "Tessera Privacy Policy",
+  "description": "What data the Tessera app handles, where it is stored, how long it is kept, and how to delete it.",
+  "inLanguage": "en",
+  "dateModified": "2026-11-02",
+  "about": {
+    "@type": "MobileApplication",
+    "name": "Tessera",
+    "operatingSystem": "Android",
+    "description": "A personal habit- and event-logging calendar app.",
+    "author": { "@type": "Organization", "name": "TheSimpleGenius" }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TheSimpleGenius",
+    "email": "support.tessera@gmail.com",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "privacy and account deletion",
+      "email": "support.tessera@gmail.com"
+    }
+  },
+  "significantLink": "https://thesimplegenius.github.io/tessera-legal/delete-account.html"
+}
+</script>
+
 <style>
-  :root { color-scheme: light dark; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.6;
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 2.5rem 1.25rem 4rem;
-    color: #1a1a1a;
-    background: #ffffff;
+  :root {
+    --bg: #F9F5FE;
+    --surface: #FFFFFF;
+    --surface-2: #F1EAFB;
+    --text: #2E2346;
+    --strong: #0C0815;
+    --muted: #6F5E94;
+    --border: rgba(70, 40, 100, 0.14);
+    --acc: #6B3FE0;
+    --acc-soft: #EDE5FD;
+    --ok: #17784C;
+    --ok-soft: #DDF4E9;
+    --danger: #B0244A;
+    --danger-soft: #FBE3EA;
+    --shadow: 0 1px 2px rgba(40, 20, 70, 0.05), 0 4px 16px rgba(40, 20, 70, 0.05);
+    color-scheme: light dark;
   }
   @media (prefers-color-scheme: dark) {
-    body { color: #e6e6e6; background: #0f1625; }
-    a { color: #5B8DEF; }
-    code { background: #1A2640; }
+    :root {
+      --bg: #0C0815;
+      --surface: #160F22;
+      --surface-2: #241A38;
+      --text: #D6C9EE;
+      --strong: #F3EDFD;
+      --muted: #A08CC0;
+      --border: rgba(190, 160, 220, 0.16);
+      --acc: #B39DFB;
+      --acc-soft: rgba(139, 92, 246, 0.18);
+      --ok: #5ADBA2;
+      --ok-soft: rgba(52, 201, 138, 0.14);
+      --danger: #F28AA6;
+      --danger-soft: rgba(232, 106, 138, 0.15);
+      --shadow: none;
+    }
   }
-  h1 { font-size: 1.9rem; margin-bottom: 0.25rem; }
-  h2 { font-size: 1.25rem; margin-top: 2rem; border-bottom: 1px solid rgba(128,128,128,0.25); padding-bottom: 0.3rem; }
-  .updated { color: #888; font-style: italic; margin-top: 0; }
-  a { color: #2563eb; }
-  ul { padding-left: 1.4rem; }
-  li { margin: 0.35rem 0; }
-  strong { font-weight: 600; }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    overflow-wrap: break-word;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+  strong { color: var(--strong); font-weight: 600; }
+  h1, h2, h3 { color: var(--strong); line-height: 1.25; }
+  h2 { font-size: 1.35rem; margin: 0 0 0.75rem; letter-spacing: -0.01em; }
+  h3 { font-size: 1.02rem; margin: 0 0 0.4rem; }
+  p { margin: 0 0 0.85rem; }
+  ul, ol { margin: 0 0 0.85rem; padding-left: 1.35rem; }
+  li { margin: 0.3rem 0; }
+  li::marker { color: var(--muted); }
+  :target { scroll-margin-top: 16px; }
+  :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; border-radius: 4px; }
+
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 16px; top: 12px; background: var(--surface); padding: 0.4rem 0.8rem; z-index: 1; }
+
+  /* ---- header ---- */
+  .masthead { padding-top: 2.5rem; padding-bottom: 1.5rem; }
+  .brand { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1.6rem; color: var(--strong); text-decoration: none; font-weight: 650; font-size: 1.05rem; }
+  .brand svg { width: 40px; height: 40px; border-radius: 10px; flex: none; box-shadow: 0 0 0 1px var(--border); }
+  .eyebrow { display: inline-block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--acc); margin: 0 0 0.4rem; }
+  h1 { font-size: clamp(1.9rem, 6vw, 2.5rem); margin: 0 0 0.6rem; letter-spacing: -0.02em; }
+  .lede { font-size: 1.08rem; color: var(--text); margin: 0 0 1rem; max-width: 60ch; }
+  .meta { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin: 0; padding: 0; list-style: none; font-size: 0.88rem; color: var(--muted); }
+  .meta li { margin: 0; }
+  .meta strong { color: var(--text); font-weight: 600; }
+
+  /* ---- summary cards ---- */
+  .summary { display: grid; grid-template-columns: 1fr; gap: 0.75rem; margin: 0 0 1.25rem; padding: 0; list-style: none; }
+  @media (min-width: 600px) { .summary { grid-template-columns: 1fr 1fr; } }
+  .summary li { margin: 0; display: flex; gap: 0.8rem; align-items: flex-start; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1rem 1.05rem; box-shadow: var(--shadow); }
+  .summary .ic { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--acc-soft); color: var(--acc); }
+  .summary .ic svg { width: 18px; height: 18px; }
+  .summary h3 { margin: 0.1rem 0 0.2rem; }
+  .summary p { margin: 0; font-size: 0.94rem; }
+
+  /* ---- contents ---- */
+  .toc { background: var(--surface-2); border-radius: 14px; padding: 1rem 1.15rem; margin: 0 0 2rem; }
+  .toc h2 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 0.5rem; }
+  .toc ol { margin: 0; padding-left: 1.3rem; columns: 1; column-gap: 2rem; font-size: 0.95rem; }
+  @media (min-width: 600px) { .toc ol { columns: 2; } }
+  .toc li { margin: 0.15rem 0; break-inside: avoid; }
+  .toc a { text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+
+  /* ---- sections ---- */
+  main > section { padding: 1.75rem 0; border-top: 1px solid var(--border); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.1rem 1.2rem; margin: 0 0 0.85rem; box-shadow: var(--shadow); }
+  .card > :last-child { margin-bottom: 0; }
+  .card h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.6rem; }
+  .tag { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.02em; padding: 0.12rem 0.55rem; border-radius: 999px; background: var(--acc-soft); color: var(--acc); white-space: nowrap; }
+  .callout { border-left: 3px solid var(--acc); background: var(--acc-soft); border-radius: 0 10px 10px 0; padding: 0.8rem 1rem; margin: 0 0 0.85rem; }
+  .callout > :last-child { margin-bottom: 0; }
+  .callout.warn { border-left-color: var(--danger); background: var(--danger-soft); }
+
+  /* ---- tables: rows stack into cards on a phone ---- */
+  table { width: 100%; border-collapse: collapse; font-size: 0.93rem; margin: 0 0 0.85rem; }
+  caption { text-align: left; color: var(--muted); font-size: 0.88rem; padding-bottom: 0.5rem; }
+  th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.7rem; border-bottom: 1px solid var(--border); }
+  thead th { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 600; }
+  tbody th { color: var(--strong); font-weight: 600; }
+  @media (max-width: 599px) {
+    table, caption, thead, tbody, tr, th, td { display: block; }
+    thead { position: absolute; left: -9999px; }
+    tbody tr { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 0.4rem 0.2rem; margin-bottom: 0.6rem; }
+    tbody th, td { border: 0; padding: 0.3rem 0.8rem; }
+    td::before { content: attr(data-label); display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 600; }
+  }
+
+  /* ---- lists ---- */
+  .choices { margin: 0 0 0.85rem; display: grid; gap: 0.5rem; }
+  .choices div { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 0.7rem 0.95rem; }
+  .choices dt { font-weight: 600; color: var(--strong); }
+  .choices dd { margin: 0.15rem 0 0; }
+  .nope { list-style: none; padding: 0; }
+  .nope li { position: relative; padding-left: 1.7rem; }
+  .nope li::before { content: ""; position: absolute; left: 0.15rem; top: 0.45em; width: 0.95rem; height: 0.95rem; border-radius: 50%; background: var(--danger-soft); }
+  .nope li::after { content: "\00D7"; position: absolute; left: 0.15rem; top: 0.45em; width: 0.95rem; line-height: 0.95rem; text-align: center; font-size: 0.85rem; font-weight: 700; color: var(--danger); }
+  .steps { list-style: none; counter-reset: step; padding: 0; }
+  .steps > li { counter-increment: step; position: relative; padding: 0 0 0 2.6rem; margin: 0 0 0.9rem; min-height: 1.9rem; }
+  .steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 1.9rem; height: 1.9rem; border-radius: 50%; display: grid; place-items: center; background: var(--acc); color: var(--bg); font-weight: 700; font-size: 0.9rem; }
+
+  .button { display: inline-block; background: var(--acc); color: var(--bg); text-decoration: none; font-weight: 600; padding: 0.6rem 1.05rem; border-radius: 10px; }
+  .button:hover { text-decoration: none; filter: brightness(1.08); }
+  .button.ghost { background: transparent; color: var(--acc); border: 1px solid var(--border); }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.4rem 0 0.85rem; }
+
+  kbd, .path { font: inherit; font-weight: 600; color: var(--strong); white-space: nowrap; }
+
+  footer { border-top: 1px solid var(--border); padding-top: 1.5rem; padding-bottom: 3rem; font-size: 0.9rem; color: var(--muted); }
+  footer ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 0 0 0.6rem; }
+  footer li { margin: 0; }
+
+  @media print {
+    :root { --bg: #fff; --surface: #fff; --surface-2: #fff; --shadow: none; }
+    .toc, .skip, .actions { display: none; }
+    main > section { break-inside: avoid-page; }
+    a { color: inherit; }
+  }
 </style>
 </head>
 <body>
-<h1>Tessera Privacy Policy</h1>
-<p class="updated">Last updated: 30 September 2026</p>
+<a class="skip" href="#content">Skip to the policy</a>
 
-<p>Tessera is a personal habit- and event-logging calendar app. This policy explains what data the app handles, where it lives, and your choices.</p>
+<header class="wrap masthead">
+  <a class="brand" href="./privacy-policy.html" aria-label="Tessera">
+    <svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false">
+      <rect width="1024" height="1024" fill="#140D1F"/>
+      <rect x="133" y="133" width="162" height="162" rx="23" fill="#1F1534"/><rect x="332" y="133" width="162" height="162" rx="23" fill="#23183B"/><rect x="531" y="133" width="162" height="162" rx="23" fill="#302052"/><rect x="730" y="133" width="162" height="162" rx="23" fill="#432D74"/>
+      <rect x="133" y="332" width="162" height="162" rx="23" fill="#23183B"/><rect x="332" y="332" width="162" height="162" rx="23" fill="#302052"/><rect x="531" y="332" width="162" height="162" rx="23" fill="#432D74"/><rect x="730" y="332" width="162" height="162" rx="23" fill="#5F3FA7"/>
+      <rect x="133" y="531" width="162" height="162" rx="23" fill="#302052"/><rect x="332" y="531" width="162" height="162" rx="23" fill="#432D74"/><rect x="531" y="531" width="162" height="162" rx="23" fill="#5F3FA7"/><rect x="730" y="531" width="162" height="162" rx="23" fill="#8B5CF6"/>
+      <rect x="133" y="730" width="162" height="162" rx="23" fill="#432D74"/><rect x="332" y="730" width="162" height="162" rx="23" fill="#5F3FA7"/><rect x="531" y="730" width="162" height="162" rx="23" fill="#8B5CF6"/>
+      <rect x="730" y="730" width="161" height="161" rx="23" fill="none" stroke="#6442B0" stroke-width="11" pathLength="20" stroke-dasharray="1 1"/>
+      <rect x="729.975" y="673.075" width="198.25" height="198.25" rx="38.7" fill="#C4B5FD" transform="rotate(9.01 829.1 772.2)"/>
+    </svg>
+    Tessera
+  </a>
+  <p class="eyebrow">Legal</p>
+  <h1>Privacy Policy</h1>
+  <p class="lede">Tessera is a personal habit- and event-logging calendar app. This policy explains what data the app handles, where it lives, and your choices.</p>
+  <ul class="meta">
+    <li>App: <strong>Tessera</strong> (Android)</li>
+    <li>Developer: <strong>TheSimpleGenius</strong></li>
+    <li>Last updated: <strong><time datetime="2026-11-02">2 November 2026</time></strong></li>
+  </ul>
+</header>
 
-<h2>Summary</h2>
-<ul>
-  <li><strong>Local-first.</strong> All your logging data is stored on your device. You can use every feature of Tessera without creating an account.</li>
-  <li><strong>Optional sync.</strong> If you create an account, your data is synced to our backend (Supabase) so it can follow you across devices.</li>
-  <li><strong>Usage analytics, never content.</strong> From an upcoming update, the app records which features are used, never what you log or write. You can switch this off.</li>
-  <li><strong>No ads, no data sales.</strong> We do not sell, rent, or share your data with advertisers or data brokers.</li>
-</ul>
+<main id="content" class="wrap">
 
-<h2>Data the app stores</h2>
-<p><strong>On your device (always):</strong></p>
-<ul>
-  <li>Activities you define (names, icons, fields, targets)</li>
-  <li>Daily logs and field values you enter</li>
-  <li>Journal entries, including any images you attach</li>
-  <li>App preferences (theme, display settings)</li>
-</ul>
-<p>This data is stored in the app's private storage and is not accessible to other apps.</p>
+  <section id="summary" aria-labelledby="summary-h" style="border-top:0;padding-top:0">
+    <h2 id="summary-h">Summary</h2>
+    <ul class="summary">
+      <li>
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span>
+        <div><h3>Local-first</h3><p>All your logging data is stored on your device. You can use every feature of Tessera without creating an account.</p></div>
+      </li>
+      <li>
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12A9 9 0 0 1 18.5 5.8"/><path d="M18.5 2v3.8h-3.8M5.5 22v-3.8h3.8"/></svg></span>
+        <div><h3>Optional sync</h3><p>If you create an account, your data is synced to our backend (Supabase) so it can follow you across devices.</p></div>
+      </li>
+      <li>
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+        <div><h3>Usage analytics, never content</h3><p>From an upcoming update, the app records which features and settings are used, never what you log or write. It is always on.</p></div>
+      </li>
+      <li>
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></span>
+        <div><h3>No ads, no data sales</h3><p>We do not sell, rent, or share your data with advertisers or data brokers.</p></div>
+      </li>
+    </ul>
+  </section>
 
-<p><strong>On our servers (only if you sign in):</strong></p>
-<ul>
-  <li>Your email address (used as your account identifier)</li>
-  <li>The same activities, logs, journal text, and journal images as above, synced so they are available on your other devices</li>
-</ul>
-<p>Sync data is stored with <a href="https://supabase.com/privacy">Supabase</a>. Every record is scoped to your account: row-level security ensures no other user can read or modify your data. Journal images are stored in a private bucket accessible only to your account via short-lived signed URLs.</p>
+  <nav class="toc" aria-labelledby="toc-h">
+    <h2 id="toc-h">On this page</h2>
+    <ol>
+      <li><a href="#at-a-glance">Your data at a glance</a></li>
+      <li><a href="#data-stored">Data the app stores</a></li>
+      <li><a href="#signing-in">What happens when you sign in</a></li>
+      <li><a href="#sign-in-options">Sign-in options</a></li>
+      <li><a href="#not-collected">What we do not collect</a></li>
+      <li><a href="#retention">Data retention and deletion</a></li>
+      <li><a href="#delete-account">Delete your Tessera account</a></li>
+      <li><a href="#children">Children</a></li>
+      <li><a href="#changes">Changes</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol>
+  </nav>
 
-<p><strong>Crash reports (release builds only):</strong></p>
-<p>If the app crashes, a technical crash report (stack trace, device model, OS version) may be sent to <a href="https://sentry.io/privacy/">Sentry</a> to help us fix bugs. Crash reports are configured to exclude personally identifying information; your logging data is never included.</p>
+  <section id="at-a-glance" aria-labelledby="at-a-glance-h">
+    <h2 id="at-a-glance-h">Your data at a glance</h2>
+    <table>
+      <caption>Each kind of data, where it goes, and how long it is kept. The sections below give the detail.</caption>
+      <thead>
+        <tr><th scope="col">Data</th><th scope="col">Where it is stored</th><th scope="col">When</th><th scope="col">How long it is kept</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Activities, daily logs, journal entries, images, voice recordings and captions, day marks, tasks, month titles, app preferences</th>
+          <td data-label="Where it is stored">Your device</td>
+          <td data-label="When">Always</td>
+          <td data-label="How long it is kept">Until you clear it or uninstall the app</td>
+        </tr>
+        <tr>
+          <th scope="row">Your email address, your synced data and Settings choices, and the sync records listed below</th>
+          <td data-label="Where it is stored">Supabase</td>
+          <td data-label="When">Only if you sign in</td>
+          <td data-label="How long it is kept">Until you delete your account</td>
+        </tr>
+        <tr>
+          <th scope="row">Crash reports</th>
+          <td data-label="Where it is stored">Sentry</td>
+          <td data-label="When">If the app crashes (release builds only)</td>
+          <td data-label="How long it is kept">Sentry&rsquo;s own retention schedule</td>
+        </tr>
+        <tr>
+          <th scope="row">Performance measurements</th>
+          <td data-label="Where it is stored">Expo (EAS Observe)</td>
+          <td data-label="When">Release builds only</td>
+          <td data-label="How long it is kept">Expo&rsquo;s own retention schedule</td>
+        </tr>
+        <tr>
+          <th scope="row">Bug reports</th>
+          <td data-label="Where it is stored">Supabase; emailed to the developer through Resend</td>
+          <td data-label="When">Only if you send one</td>
+          <td data-label="How long it is kept">Until dealt with; the hashed IP address is cleared after 90 days</td>
+        </tr>
+        <tr>
+          <th scope="row">Usage analytics</th>
+          <td data-label="Where it is stored">Supabase</td>
+          <td data-label="When">From the update that introduces it; always on</td>
+          <td data-label="How long it is kept">13 months</td>
+        </tr>
+        <tr>
+          <th scope="row">Weekly summary to the developer: account emails, how each signed up, storage used, days the app was used, bug reports</th>
+          <td data-label="Where it is stored">Emailed to the developer through Resend</td>
+          <td data-label="When">Weekly, if you have an account or send a bug report</td>
+          <td data-label="How long it is kept">90 days</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
 
-<p><strong>Bug reports (only if you send one):</strong></p>
-<p>If you send a report from Settings &rarr; Report a bug, it reaches us with the message you write, the app version and build, your phone&rsquo;s manufacturer and model, its Android version, whether you were signed in, and the state of sync at the time. Nothing you have logged or written elsewhere in the app is included. You can send a report without an account; if you are signed in, it is linked to your account. If you put your email address in the message, we may use it to reply.</p>
-<p>To stop a faulty app or a script flooding us, each IP address can send ten reports a day. To count them, we store a hashed form of the address a report came from, not the address itself, and clear it after 90 days. Reports are stored with <a href="https://supabase.com/privacy">Supabase</a> and emailed to the developer once a week through <a href="https://resend.com/legal/privacy-policy">Resend</a>.</p>
+  <section id="data-stored" aria-labelledby="data-stored-h">
+    <h2 id="data-stored-h">Data the app stores</h2>
 
-<p><strong>Usage analytics (on unless you switch it off):</strong></p>
-<p>Starting with the update that introduces it, the app records which screens you open and which features you use, and when (for example, opening the app, logging an activity, or writing in the journal), along with the app version. These records never include what you log or write: no activity or field names, no values, no journal text and no photos. We use them only to see which features are used and whether people keep using Tessera, so we know what to improve.</p>
-<p>Each record carries a random ID that the app creates the first time it runs. The ID identifies the installation, not you. While you are signed in, records are also linked to your account. Records are sent whether or not you have an account, until you turn them off in Settings &rarr; Share usage analytics. They are stored with <a href="https://supabase.com/privacy">Supabase</a>, are never used for advertising, sold or shared, and are deleted 13 months after they are recorded.</p>
+    <div class="card" id="on-device">
+      <h3>On your device <span class="tag">Always</span></h3>
+      <ul>
+        <li>Activities you define (names, icons, fields, targets)</li>
+        <li>Daily logs and field values you enter</li>
+        <li>Journal entries, including any images and voice recordings you attach and their captions</li>
+        <li>Day marks, and the meaning you give each mark</li>
+        <li>Tasks</li>
+        <li>Month titles</li>
+        <li>App preferences (theme, display settings)</li>
+      </ul>
+      <p>This data is stored in the app&rsquo;s private storage and is not accessible to other apps.</p>
+    </div>
 
-<h2>What happens when you sign in</h2>
-<p>Apart from crash reports, usage analytics and any bug report you choose to send (all above), nothing leaves your device until you sign in. At that point:</p>
-<ul>
-  <li>If your account has no data yet, the data already on this device is uploaded to it.</li>
-  <li>If your account already has data <strong>and</strong> this device has data of its own, Tessera asks you which to keep before uploading anything. Choosing &ldquo;Keep both&rdquo; uploads this device&rsquo;s data and combines it with your account&rsquo;s; choosing &ldquo;Use my account&rsquo;s data&rdquo; replaces the copy on this device and uploads nothing; choosing &ldquo;Cancel&rdquo; signs you back out, uploads nothing, and leaves this device&rsquo;s data unchanged.</li>
-  <li>While you are signed out, or if you chose &ldquo;Use without an account&rdquo;, none of your logging data is uploaded at all.</li>
-</ul>
-<p>Signing out stops syncing. It does not delete anything, on the device or on our servers.</p>
+    <div class="card" id="on-servers">
+      <h3>On our servers <span class="tag">Only if you sign in</span></h3>
+      <ul>
+        <li>Your email address (used as your account identifier)</li>
+        <li>The same activities, logs, journal text, journal images, voice recordings and captions, day marks and their meanings, tasks, and month titles as above, synced so they are available on your other devices</li>
+        <li>Your choices in Settings (for example your theme, icon size and daily reminder), so they follow your account, and your answer to &ldquo;How did you hear about the app?&rdquo; if you gave one</li>
+        <li>A record of each item you delete (which item and when, not what it contained), so the deletion reaches your other devices</li>
+        <li>For each phone signed in to your account: a random ID the app creates, which sync features that version of the app supports, and when it last synced. No device model or other hardware detail is included</li>
+        <li>The total size of your synced data, used to apply a storage limit to each account</li>
+      </ul>
+      <p>Sync data is stored with <a href="https://supabase.com/privacy">Supabase</a>. Every record is scoped to your account: row-level security ensures no other user can read or modify your data. Journal images and voice recordings are stored in a private bucket accessible only to your account via short-lived signed URLs.</p>
+    </div>
 
-<h2>Sign-in options</h2>
-<ul>
-  <li><strong>Email + password</strong> — handled by Supabase Auth. Passwords are hashed; we never see them.</li>
-  <li><strong>Google Sign-In</strong> — we receive only your email address and basic profile from Google. We do not access your contacts, calendar, or other Google data.</li>
-</ul>
+    <div class="card" id="voice-recordings">
+      <h3>Voice recordings <span class="tag">Only if you record one</span></h3>
+      <p>When voice journalling arrives in an update, the app will use your phone&rsquo;s microphone only while you are recording a voice note. The recording is kept on your device with its journal entry and, if you are signed in, synced like a journal image (above). Turning a recording into text happens on your phone, with Android&rsquo;s on-device speech recognition: the audio is never sent anywhere to be transcribed. The text it produces, and any words you type for a recording yourself, are kept with the recording and synced with it.</p>
+    </div>
 
-<h2>What we do NOT collect</h2>
-<ul>
-  <li>No tracking across other apps or websites</li>
-  <li>No advertising identifiers</li>
-  <li>No location data</li>
-  <li>No contacts, photos (other than images you explicitly attach to journal entries), or other device data beyond the model and Android version in a crash or bug report</li>
-</ul>
+    <div class="card" id="crash-reports">
+      <h3>Crash reports <span class="tag">Release builds only</span></h3>
+      <p>If the app crashes, a technical crash report (stack trace, device model, OS version) may be sent to <a href="https://sentry.io/privacy/">Sentry</a> to help us fix bugs. Crash reports are configured to exclude personally identifying information; your logging data is never included.</p>
+    </div>
 
-<h2>Data retention and deletion</h2>
-<ul>
-  <li><strong>Local data</strong> stays on your device until you delete it (Settings &rarr; Clear logging history) or uninstall the app.</li>
-  <li><strong>Account deletion</strong> is available in-app: Settings &rarr; Delete account. This permanently deletes your account, all synced records, all uploaded images, any bug reports you sent while signed in, and the usage analytics recorded while you were signed in from our servers. It cannot be undone. Data on your device is kept unless you clear it separately.</li>
-  <li><strong>Bug reports</strong> are kept until they have been dealt with, and the hashed IP address on each is cleared after 90 days. A report sent while signed out is not linked to any account, so account deletion cannot find it: email us roughly when you sent it and what it said, and we will delete it.</li>
-  <li><strong>Usage analytics</strong> are deleted 13 months after they are recorded. Those recorded while you were signed out carry only the random ID, which does not identify you, so account deletion cannot find them; they are deleted on the same schedule.</li>
-  <li><strong>Sign out</strong> stops syncing but keeps both local and server data intact.</li>
-</ul>
+    <div class="card" id="performance">
+      <h3>Performance measurements <span class="tag">Release builds only</span></h3>
+      <p>To see how quickly the app starts and opens each screen on real phones, release builds send performance measurements to EAS Observe, a service run by <a href="https://expo.dev/privacy">Expo</a>. Each measurement names the screen and how long it took, along with the app version and build, your phone&rsquo;s model, its Android version and language setting, and a random ID that Expo&rsquo;s software creates for the installation. Anything a screen&rsquo;s address carries about you (the day you opened, a journal search, a photo, an activity) is removed before it is sent. Measurements never include what you log or write and are not linked to your account.</p>
+    </div>
 
-<h2 id="delete-account">Delete your Tessera account</h2>
-<p>To delete your account and all data associated with it (activities, logs, journal entries, uploaded images, bug reports sent while signed in, and usage analytics recorded while signed in):</p>
-<ol>
-  <li>Open Tessera and go to <strong>Settings &rarr; Delete account</strong>, then confirm. Deletion is immediate and permanent.</li>
-  <li>If you can no longer access the app, email <a href="mailto:support.tessera@gmail.com">support.tessera@gmail.com</a> from the email address on your account with the subject &ldquo;Delete my Tessera account&rdquo;. Requests are honoured within 30 days.</li>
-</ol>
-<p>In both cases every synced record, image, bug report and usage record tied to your account is permanently removed from our servers. Data stored locally on your device is unaffected until you clear it or uninstall the app.</p>
+    <div class="card" id="bug-reports">
+      <h3>Bug reports <span class="tag">Only if you send one</span></h3>
+      <p>If you send a report from <span class="path">Settings &rarr; Report a bug</span>, it reaches us with the message you write, the app version and build, your phone&rsquo;s manufacturer and model, its Android version, whether you were signed in, and the state of sync at the time. Nothing you have logged or written elsewhere in the app is included. You can send a report without an account; if you are signed in, it is linked to your account, and the weekly summary below shows your email address beside it. If you put your email address in the message, we may use it to reply.</p>
+      <p>To stop a faulty app or a script flooding us, each IP address can send ten reports a day. To count them, we store a hashed form of the address a report came from, not the address itself, and clear it after 90 days. Reports are stored with <a href="https://supabase.com/privacy">Supabase</a> and emailed to the developer once a week through <a href="https://resend.com/legal/privacy-policy">Resend</a>.</p>
+    </div>
 
-<h2>Children</h2>
-<p>Tessera is not directed at children under 13, and we do not knowingly collect data from them.</p>
+    <div class="card" id="usage-analytics">
+      <h3>Usage analytics <span class="tag">Always on</span></h3>
+      <p>Starting with the update that introduces it, the app records which screens you open, which features you use (for example, opening the app, logging an activity, or writing in the journal) and which options you choose in Settings (for example, your theme or icon size), and on which day, along with the app version. These records never include what you log or write: no activity or field names, no values, no journal or task text and no photos. We use them only to see which features and options are used and whether people keep using Tessera, so we know what to improve and which defaults to offer.</p>
+      <p>Each record carries a random ID that the app creates the first time it runs. The ID identifies the installation, not you. While you are signed in, records are also linked to your account, and the weekly summary below shows your email address with how many days you used the app. Records are sent whether or not you have an account, for as long as the app is installed: they are part of how the app works, and there is no setting to turn them off. If you object to them, email <a href="mailto:support.tessera@gmail.com">support.tessera@gmail.com</a> from the address on your account and we will delete the records linked to it; uninstalling the app stops them. They are stored with <a href="https://supabase.com/privacy">Supabase</a>, are never used for advertising, sold or shared, and are deleted 13 months after they are recorded.</p>
+    </div>
 
-<h2>Changes</h2>
-<p>If this policy changes, the updated version will be published at the same URL with a revised date.</p>
+    <div class="card" id="weekly-summary">
+      <h3>Weekly summary to the developer <span class="tag">If you have an account or send a bug report</span></h3>
+      <p>Once a week the developer receives an email, sent through <a href="https://resend.com/legal/privacy-policy">Resend</a>, that summarises how Tessera is used. It names accounts by their email address: the accounts created that week and how each signed up (Google, or email and password), how much each account stores, how many days each signed-in account used the app that week and on which app version, and the week&rsquo;s bug reports with the sender&rsquo;s email if they were signed in. Installations without an account appear only as counts.</p>
+      <p>Each summary is deleted from the developer&rsquo;s mailbox 90 days after it is sent. It is never forwarded, sold or shared.</p>
+    </div>
+  </section>
 
-<h2>Contact</h2>
-<p>Questions or requests: <strong><a href="mailto:support.tessera@gmail.com">support.tessera@gmail.com</a></strong></p>
+  <section id="signing-in" aria-labelledby="signing-in-h">
+    <h2 id="signing-in-h">What happens when you sign in</h2>
+    <p>Apart from crash reports, performance measurements, usage analytics and any bug report you choose to send (all above), nothing leaves your device until you sign in. At that point:</p>
+    <ul>
+      <li>If your account has no data yet, the data already on this device is uploaded to it.</li>
+      <li>If your account already has data <strong>and</strong> this device has data of its own, Tessera asks you which to keep before uploading anything:</li>
+    </ul>
+    <dl class="choices">
+      <div><dt>&ldquo;Keep both&rdquo;</dt><dd>Uploads this device&rsquo;s data and combines it with your account&rsquo;s.</dd></div>
+      <div><dt>&ldquo;Use my account&rsquo;s data&rdquo;</dt><dd>Replaces the copy on this device and uploads nothing.</dd></div>
+      <div><dt>&ldquo;Cancel&rdquo;</dt><dd>Signs you back out, uploads nothing, and leaves this device&rsquo;s data unchanged.</dd></div>
+    </dl>
+    <p>While you are signed out, or if you chose &ldquo;Use without an account&rdquo;, none of your logging data is uploaded at all.</p>
+    <div class="callout"><p>Signing out stops syncing. It does not delete anything, on the device or on our servers.</p></div>
+  </section>
+
+  <section id="sign-in-options" aria-labelledby="sign-in-options-h">
+    <h2 id="sign-in-options-h">Sign-in options</h2>
+    <div class="card">
+      <h3>Email + password</h3>
+      <p>Handled by Supabase Auth. Passwords are hashed; we never see them.</p>
+    </div>
+    <div class="card">
+      <h3>Google Sign-In</h3>
+      <p>We receive only your email address and basic profile from Google. We do not access your contacts, calendar, or other Google data.</p>
+    </div>
+  </section>
+
+  <section id="not-collected" aria-labelledby="not-collected-h">
+    <h2 id="not-collected-h">What we do not collect</h2>
+    <ul class="nope">
+      <li>No tracking across other apps or websites</li>
+      <li>No advertising identifiers</li>
+      <li>No location data</li>
+      <li>No contacts, photos or audio (other than images and voice recordings you add to journal entries yourself), or other device data beyond the model, Android version and language setting described above</li>
+    </ul>
+  </section>
+
+  <section id="retention" aria-labelledby="retention-h">
+    <h2 id="retention-h">Data retention and deletion</h2>
+    <div class="card">
+      <h3>Local data</h3>
+      <p>Stays on your device until you delete it in the app (<span class="path">Settings &rarr; Clear logging history</span> clears logged days; a journal entry goes when you remove its text, photos and voice recordings) or uninstall the app.</p>
+    </div>
+    <div class="card">
+      <h3>Account deletion</h3>
+      <p>Available in-app: <span class="path">Settings &rarr; Delete account</span>. This permanently deletes your account, all synced records, all uploaded images and voice recordings, any bug reports you sent while signed in, and the usage analytics recorded while you were signed in from our servers. It cannot be undone. Data on your device is kept unless you clear it separately.</p>
+    </div>
+    <div class="card">
+      <h3>Bug reports</h3>
+      <p>Kept until they have been dealt with, and the hashed IP address on each is cleared after 90 days. A report sent while signed out is not linked to any account, so account deletion cannot find it: email us roughly when you sent it and what it said, and we will delete it.</p>
+    </div>
+    <div class="card">
+      <h3>Usage analytics</h3>
+      <p>Deleted 13 months after they are recorded. Those recorded while you were signed out carry only the random ID, which does not identify you, so account deletion cannot find them; they are deleted on the same schedule.</p>
+    </div>
+    <div class="card">
+      <h3>Performance measurements</h3>
+      <p>Not linked to your account, so account deletion does not affect them. They are kept under Expo&rsquo;s own retention schedule.</p>
+    </div>
+    <div class="card">
+      <h3>Weekly summaries</h3>
+      <p>Deleted from the developer&rsquo;s mailbox 90 days after each is sent. Deleting your account does not recall a summary already sent; it is deleted on the same schedule.</p>
+    </div>
+    <div class="card">
+      <h3>Sign out</h3>
+      <p>Stops syncing but keeps both local and server data intact.</p>
+    </div>
+  </section>
+
+  <section id="delete-account" aria-labelledby="delete-account-h">
+    <h2 id="delete-account-h">Delete your Tessera account</h2>
+    <p>To delete your account and all data associated with it (activities, logs, journal entries, uploaded images and voice recordings, bug reports sent while signed in, and usage analytics recorded while signed in):</p>
+    <ol class="steps">
+      <li>Open Tessera and go to <span class="path">Settings &rarr; Delete account</span>, then confirm. Deletion is immediate and permanent.</li>
+      <li>If you can no longer access the app, email <a href="mailto:support.tessera@gmail.com?subject=Delete%20my%20Tessera%20account">support.tessera@gmail.com</a> from the email address on your account with the subject &ldquo;Delete my Tessera account&rdquo;. Requests are honoured within 30 days.</li>
+    </ol>
+    <div class="callout warn"><p>In both cases every synced record, image, voice recording, bug report and usage record tied to your account is permanently removed from our servers. Data stored locally on your device is unaffected until you clear it or uninstall the app.</p></div>
+    <div class="actions">
+      <a class="button" href="./delete-account.html">Full account deletion guide</a>
+      <a class="button ghost" href="mailto:support.tessera@gmail.com?subject=Delete%20my%20Tessera%20account">Email a deletion request</a>
+    </div>
+  </section>
+
+  <section id="children" aria-labelledby="children-h">
+    <h2 id="children-h">Children</h2>
+    <p>Tessera is not directed at children under 13, and we do not knowingly collect data from them.</p>
+  </section>
+
+  <section id="changes" aria-labelledby="changes-h">
+    <h2 id="changes-h">Changes</h2>
+    <p>If this policy changes, the updated version will be published at the same URL with a revised date.</p>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Contact</h2>
+    <p>Questions or requests: <strong><a href="mailto:support.tessera@gmail.com">support.tessera@gmail.com</a></strong></p>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <ul>
+    <li><a href="./privacy-policy.html">Privacy Policy</a></li>
+    <li><a href="./delete-account.html">Delete your account</a></li>
+    <li><a href="mailto:support.tessera@gmail.com">support.tessera@gmail.com</a></li>
+  </ul>
+  <p>&copy; 2026 TheSimpleGenius &middot; Tessera</p>
+</footer>
 </body>
 </html>
