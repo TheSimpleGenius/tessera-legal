@@ -1,6 +1,6 @@
 # Tessera Privacy Policy
 
-_Last updated: 2 November 2026_
+_Last updated: 26 November 2026_
 
 Tessera is a personal habit- and event-logging calendar app. This policy explains what data the app handles, where it lives, and your choices.
 
@@ -23,6 +23,7 @@ Each kind of data, where it goes, and how long it is kept. The sections below gi
 | Performance measurements | Expo (EAS Observe) | Release builds only | Expo's own retention schedule |
 | Bug reports | Supabase; emailed to the developer through Resend | Only if you send one | Until dealt with; the hashed IP address is cleared after 90 days |
 | Usage analytics | Supabase | From the update that introduces it; always on | 13 months |
+| Website visits, on tessera-web.com only: the page, the site you came from, browser and device type, country, page-load times. No cookies, never your content | Cloudflare Web Analytics | When you use the website version | Cloudflare's own retention schedule |
 | Weekly summary to the developer: account emails, how each signed up, storage used, days the app was used, bug reports | Emailed to the developer through Resend | Weekly, if you have an account or send a bug report | 90 days |
 
 ## Data the app stores
@@ -74,7 +75,7 @@ Each summary is deleted from the developer’s mailbox 90 days after it is sent.
 
 ## What happens when you sign in
 
-Apart from crash reports, performance measurements, usage analytics and any bug report you choose to send (all above), nothing leaves your device until you sign in. At that point:
+Apart from crash reports, performance measurements, usage analytics, website visit counts (the website version only) and any bug report you choose to send (all above), nothing leaves your device until you sign in. At that point:
 
 - If your account has no data yet, the data already on this device is uploaded to it.
 - If your account already has data **and** this device has data of its own, Tessera asks you which to keep before uploading anything. Choosing "Keep both" uploads this device's data and combines it with your account's; choosing "Use my account's data" replaces the copy on this device and uploads nothing; choosing "Cancel" signs you back out, uploads nothing, and leaves this device's data unchanged.
