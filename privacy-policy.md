@@ -17,13 +17,15 @@ Each kind of data, where it goes, and how long it is kept. The sections below gi
 
 | Data | Where it is stored | When | How long it is kept |
 |---|---|---|---|
-| Activities, daily logs, journal entries, images, voice recordings and captions, day marks, tasks, month titles, app preferences | Your device | Always | Until you clear it or uninstall the app |
+| Activities, daily logs, journal entries, images, voice recordings and captions, day marks, tasks, month titles, app preferences | Your device (on a computer: your browser, or the desktop app) | Always | Until you clear it, uninstall the app, or clear the website's data in your browser |
 | Your email address, your synced data and Settings choices, and the sync records listed below | Supabase | Only if you sign in | Until you delete your account |
-| Crash reports | Sentry | If the app crashes (release builds only) | Sentry's own retention schedule |
-| Performance measurements | Expo (EAS Observe) | Release builds only | Expo's own retention schedule |
+| Crash reports | Sentry | If the app crashes (release builds, the website and the desktop app) | Sentry's own retention schedule |
+| Performance measurements | Expo (EAS Observe) | Android release builds only, never the website or the desktop app | Expo's own retention schedule |
 | Bug reports | Supabase; emailed to the developer through Resend | Only if you send one | Until dealt with; the hashed IP address is cleared after 90 days |
 | Usage analytics | Supabase | From the update that introduces it; always on | 13 months |
 | Website visits, on tessera-web.com only: the page, the site you came from, browser and device type, country, page-load times. No cookies, never your content | Cloudflare Web Analytics | When you use the website version | Cloudflare's own retention schedule |
+| Update checks, desktop app only: the request for the newest version's file list, with your IP address as any download carries | Cloudflare (dl.tessera-web.com) | When the desktop app checks for an update | Cloudflare's own retention schedule |
+| Sync version check, website and desktop app: the request for a small file naming the oldest version that can still sync, with your IP address as any page request carries | Cloudflare (tessera-web.com) | Each time Tessera opens on a computer | Cloudflare's own retention schedule |
 | Weekly summary to the developer: account emails, how each signed up, storage used, days the app was used, bug reports | Emailed to the developer through Resend | Weekly, if you have an account or send a bug report | 90 days |
 
 ## Data the app stores
@@ -39,6 +41,9 @@ Each kind of data, where it goes, and how long it is kept. The sections below gi
 
 This data is stored in the app's private storage and is not accessible to other apps.
 
+**On a computer (the website and the desktop app):**
+The same data is stored in your browser's storage for tessera-web.com, which other websites cannot read, or, in the desktop app, in that app's own storage. It stays on that computer and in that browser only: another browser on the same computer does not see it. Anyone who can use your computer account can read it. The optional PIN lock covers the screen; it does not encrypt the data, and only a salted hash of the PIN is stored, never the PIN. The daily reminder on a computer is a setting of that computer alone, never synced, and shows a browser notification only after you allow it. The website and the desktop app cannot add photos or record voice notes; they show the ones that reach them.
+
 **On our servers (only if you sign in):**
 - Your email address (used as your account identifier)
 - The same activities, logs, journal text, journal images, voice recordings and captions, day marks and their meanings, tasks, and month titles as above, synced so they are available on your other devices
@@ -52,14 +57,14 @@ Sync data is stored with [Supabase](https://supabase.com/privacy). Every record 
 **Voice recordings (only if you record one):**
 When voice journalling arrives in an update, the app will use your phone’s microphone only while you are recording a voice note. The recording is kept on your device with its journal entry and, if you are signed in, synced like a journal image (above). Turning a recording into text happens on your phone, with Android’s on-device speech recognition: the audio is never sent anywhere to be transcribed. The text it produces, and any words you type for a recording yourself, are kept with the recording and synced with it.
 
-**Crash reports (release builds only):**
-If the app crashes, a technical crash report (stack trace, device model, OS version) may be sent to [Sentry](https://sentry.io/privacy/) to help us fix bugs. Crash reports are configured to exclude personally identifying information; your logging data is never included.
+**Crash reports (release builds, the website and the desktop app):**
+If the app crashes, a technical crash report (stack trace, device model, OS version; from the website or the desktop app, the browser and operating system instead of a device model) may be sent to [Sentry](https://sentry.io/privacy/) to help us fix bugs. Crash reports are configured to exclude personally identifying information; your logging data is never included.
 
-**Performance measurements (release builds only):**
+**Performance measurements (Android release builds only):**
 To see how quickly the app starts and opens each screen on real phones, release builds send performance measurements to EAS Observe, a service run by [Expo](https://expo.dev/privacy). Each measurement names the screen and how long it took, along with the app version and build, your phone's model, its Android version and language setting, and a random ID that Expo's software creates for the installation. Anything a screen's address carries about you (the day you opened, a journal search, a photo, an activity) is removed before it is sent. Measurements never include what you log or write and are not linked to your account.
 
 **Bug reports (only if you send one):**
-If you send a report from Settings → Report a bug, it reaches us with the message you write, the app version and build, your phone's manufacturer and model, its Android version, whether you were signed in, and the state of sync at the time. Nothing you have logged or written elsewhere in the app is included. You can send a report without an account; if you are signed in, it is linked to your account, and the weekly summary below shows your email address beside it. If you put your email address in the message, we may use it to reply.
+If you send a report from Settings → Report a bug, it reaches us with the message you write, the app version and build, your phone's manufacturer and model, its Android version, whether you were signed in, and the state of sync at the time. A report sent from the website or the desktop app carries no device details, only the app version, which names that build. Nothing you have logged or written elsewhere in the app is included. You can send a report without an account; if you are signed in, it is linked to your account, and the weekly summary below shows your email address beside it. If you put your email address in the message, we may use it to reply.
 
 To stop a faulty app or a script flooding us, each IP address can send ten reports a day. To count them, we store a hashed form of the address a report came from, not the address itself, and clear it after 90 days. Reports are stored with [Supabase](https://supabase.com/privacy) and emailed to the developer once a week through [Resend](https://resend.com/legal/privacy-policy).
 
@@ -97,7 +102,7 @@ Signing out stops syncing. It does not delete anything, on the device or on our 
 
 ## Data retention and deletion
 
-- **Local data** stays on your device until you delete it in the app (Settings → Clear logging history clears logged days; a journal entry goes when you remove its text, photos and voice recordings) or uninstall the app.
+- **Local data** stays on your device until you delete it in the app (Settings → Clear logging history clears logged days; a journal entry goes when you remove its text, photos and voice recordings) or uninstall the app. On a computer, clearing the website's data in your browser deletes it too, as does "Erase this computer's Tessera data" on the PIN lock's screen.
 - **Account deletion** is available in-app: Settings → Delete account. This permanently deletes your account, all synced records, all uploaded images and voice recordings, any bug reports you sent while signed in, and the usage analytics recorded while you were signed in from our servers. It cannot be undone. Data on your device is kept unless you clear it separately.
 - **Bug reports** are kept until they have been dealt with, and the hashed IP address on each is cleared after 90 days. A report sent while signed out is not linked to any account, so account deletion cannot find it: email us roughly when you sent it and what it said, and we will delete it.
 - **Usage analytics** are deleted 13 months after they are recorded. Those recorded while you were signed out carry only the random ID, which does not identify you, so account deletion cannot find them; they are deleted on the same schedule.

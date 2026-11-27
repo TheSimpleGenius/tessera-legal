@@ -272,9 +272,9 @@
       <tbody>
         <tr>
           <th scope="row">Activities, daily logs, journal entries, images, voice recordings and captions, day marks, tasks, month titles, app preferences</th>
-          <td data-label="Where it is stored">Your device</td>
+          <td data-label="Where it is stored">Your device (on a computer: your browser, or the desktop app)</td>
           <td data-label="When">Always</td>
-          <td data-label="How long it is kept">Until you clear it or uninstall the app</td>
+          <td data-label="How long it is kept">Until you clear it, uninstall the app, or clear the website&rsquo;s data in your browser</td>
         </tr>
         <tr>
           <th scope="row">Your email address, your synced data and Settings choices, and the sync records listed below</th>
@@ -285,13 +285,13 @@
         <tr>
           <th scope="row">Crash reports</th>
           <td data-label="Where it is stored">Sentry</td>
-          <td data-label="When">If the app crashes (release builds only)</td>
+          <td data-label="When">If the app crashes (release builds, the website and the desktop app)</td>
           <td data-label="How long it is kept">Sentry&rsquo;s own retention schedule</td>
         </tr>
         <tr>
           <th scope="row">Performance measurements</th>
           <td data-label="Where it is stored">Expo (EAS Observe)</td>
-          <td data-label="When">Release builds only</td>
+          <td data-label="When">Android release builds only, never the website or the desktop app</td>
           <td data-label="How long it is kept">Expo&rsquo;s own retention schedule</td>
         </tr>
         <tr>
@@ -311,6 +311,18 @@
           <td data-label="Where it is stored">Cloudflare Web Analytics</td>
           <td data-label="When">When you use the website version</td>
           <td data-label="How long it is kept">Cloudflare's own retention schedule</td>
+        </tr>
+        <tr>
+          <th scope="row">Update checks, desktop app only: the request for the newest version&rsquo;s file list, with your IP address as any download carries</th>
+          <td data-label="Where it is stored">Cloudflare (dl.tessera-web.com)</td>
+          <td data-label="When">When the desktop app checks for an update</td>
+          <td data-label="How long it is kept">Cloudflare&rsquo;s own retention schedule</td>
+        </tr>
+        <tr>
+          <th scope="row">Sync version check, website and desktop app: the request for a small file naming the oldest version that can still sync, with your IP address as any page request carries</th>
+          <td data-label="Where it is stored">Cloudflare (tessera-web.com)</td>
+          <td data-label="When">Each time Tessera opens on a computer</td>
+          <td data-label="How long it is kept">Cloudflare&rsquo;s own retention schedule</td>
         </tr>
         <tr>
           <th scope="row">Weekly summary to the developer: account emails, how each signed up, storage used, days the app was used, bug reports</th>
@@ -339,6 +351,11 @@
       <p>This data is stored in the app&rsquo;s private storage and is not accessible to other apps.</p>
     </div>
 
+    <div class="card" id="on-a-computer">
+      <h3>On a computer <span class="tag">The website and the desktop app</span></h3>
+      <p>The same data is stored in your browser&rsquo;s storage for tessera-web.com, which other websites cannot read, or, in the desktop app, in that app&rsquo;s own storage. It stays on that computer and in that browser only: another browser on the same computer does not see it. Anyone who can use your computer account can read it. The optional PIN lock covers the screen; it does not encrypt the data, and only a salted hash of the PIN is stored, never the PIN. The daily reminder on a computer is a setting of that computer alone, never synced, and shows a browser notification only after you allow it. The website and the desktop app cannot add photos or record voice notes; they show the ones that reach them.</p>
+    </div>
+
     <div class="card" id="on-servers">
       <h3>On our servers <span class="tag">Only if you sign in</span></h3>
       <ul>
@@ -358,18 +375,18 @@
     </div>
 
     <div class="card" id="crash-reports">
-      <h3>Crash reports <span class="tag">Release builds only</span></h3>
-      <p>If the app crashes, a technical crash report (stack trace, device model, OS version) may be sent to <a href="https://sentry.io/privacy/">Sentry</a> to help us fix bugs. Crash reports are configured to exclude personally identifying information; your logging data is never included.</p>
+      <h3>Crash reports <span class="tag">Release builds, the website and the desktop app</span></h3>
+      <p>If the app crashes, a technical crash report (stack trace, device model, OS version; from the website or the desktop app, the browser and operating system instead of a device model) may be sent to <a href="https://sentry.io/privacy/">Sentry</a> to help us fix bugs. Crash reports are configured to exclude personally identifying information; your logging data is never included.</p>
     </div>
 
     <div class="card" id="performance">
-      <h3>Performance measurements <span class="tag">Release builds only</span></h3>
+      <h3>Performance measurements <span class="tag">Android release builds only</span></h3>
       <p>To see how quickly the app starts and opens each screen on real phones, release builds send performance measurements to EAS Observe, a service run by <a href="https://expo.dev/privacy">Expo</a>. Each measurement names the screen and how long it took, along with the app version and build, your phone&rsquo;s model, its Android version and language setting, and a random ID that Expo&rsquo;s software creates for the installation. Anything a screen&rsquo;s address carries about you (the day you opened, a journal search, a photo, an activity) is removed before it is sent. Measurements never include what you log or write and are not linked to your account.</p>
     </div>
 
     <div class="card" id="bug-reports">
       <h3>Bug reports <span class="tag">Only if you send one</span></h3>
-      <p>If you send a report from <span class="path">Settings &rarr; Report a bug</span>, it reaches us with the message you write, the app version and build, your phone&rsquo;s manufacturer and model, its Android version, whether you were signed in, and the state of sync at the time. Nothing you have logged or written elsewhere in the app is included. You can send a report without an account; if you are signed in, it is linked to your account, and the weekly summary below shows your email address beside it. If you put your email address in the message, we may use it to reply.</p>
+      <p>If you send a report from <span class="path">Settings &rarr; Report a bug</span>, it reaches us with the message you write, the app version and build, your phone&rsquo;s manufacturer and model, its Android version, whether you were signed in, and the state of sync at the time. A report sent from the website or the desktop app carries no device details, only the app version, which names that build. Nothing you have logged or written elsewhere in the app is included. You can send a report without an account; if you are signed in, it is linked to your account, and the weekly summary below shows your email address beside it. If you put your email address in the message, we may use it to reply.</p>
       <p>To stop a faulty app or a script flooding us, each IP address can send ten reports a day. To count them, we store a hashed form of the address a report came from, not the address itself, and clear it after 90 days. Reports are stored with <a href="https://supabase.com/privacy">Supabase</a> and emailed to the developer once a week through <a href="https://resend.com/legal/privacy-policy">Resend</a>.</p>
     </div>
 
@@ -428,7 +445,7 @@
     <h2 id="retention-h">Data retention and deletion</h2>
     <div class="card">
       <h3>Local data</h3>
-      <p>Stays on your device until you delete it in the app (<span class="path">Settings &rarr; Clear logging history</span> clears logged days; a journal entry goes when you remove its text, photos and voice recordings) or uninstall the app.</p>
+      <p>Stays on your device until you delete it in the app (<span class="path">Settings &rarr; Clear logging history</span> clears logged days; a journal entry goes when you remove its text, photos and voice recordings) or uninstall the app. On a computer, clearing the website&rsquo;s data in your browser deletes it too, as does <span class="path">Erase this computer&rsquo;s Tessera data</span> on the PIN lock&rsquo;s screen.</p>
     </div>
     <div class="card">
       <h3>Account deletion</h3>
