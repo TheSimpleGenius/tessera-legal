@@ -7,8 +7,8 @@
 <meta name="description" content="How to delete your Tessera account and the data stored with it: in the app under Settings → Delete account, or by email to support.tessera@gmail.com. What is deleted, what is kept, and how to clear data without deleting the account.">
 <meta name="robots" content="index, follow">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F9F5FE" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0C0815" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F3EEFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#30293F" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://thesimplegenius.github.io/tessera-legal/delete-account.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tessera">
@@ -27,7 +27,7 @@
       "url": "https://thesimplegenius.github.io/tessera-legal/delete-account.html",
       "name": "Delete your Tessera account",
       "inLanguage": "en",
-      "dateModified": "2026-11-02",
+      "dateModified": "2026-12-24",
       "about": {
         "@type": "MobileApplication",
         "name": "Tessera",
@@ -72,38 +72,41 @@
 
 <style>
   :root {
-    --bg: #F9F5FE;
-    --surface: #FFFFFF;
-    --surface-2: #F1EAFB;
-    --text: #2E2346;
+    /* The app's Violet Light, in its Soft depth (constants/theme.ts, utils/neu.ts): a surface is the page's own
+       colour, lifted out of it or pressed into it by one light and one shade. */
+    --bg: #F3EEFB;
+    --groove: #EEE7F9;
+    --text: #241A38;
     --strong: #0C0815;
     --muted: #6F5E94;
-    --border: rgba(70, 40, 100, 0.14);
+    --border: rgba(70, 40, 100, 0.18);
     --acc: #6B3FE0;
-    --acc-soft: #EDE5FD;
-    --ok: #17784C;
-    --ok-soft: #DDF4E9;
+    --link: #6B3FE0;
+    --on-acc: #FFFFFF;
     --danger: #B0244A;
-    --danger-soft: #FBE3EA;
-    --shadow: 0 1px 2px rgba(40, 20, 70, 0.05), 0 4px 16px rgba(40, 20, 70, 0.05);
+    --hi: #FAF7FF;
+    --lo: rgba(156, 143, 188, 0.55);
+    --chip: -2px -2px 4px var(--hi), 2px 2px 4px var(--lo);
+    --control: -3px -3px 6px var(--hi), 3px 3px 6px var(--lo);
+    --card: -5px -5px 10px var(--hi), 5px 5px 10px var(--lo);
+    --inset: inset 3px 3px 6px var(--lo), inset -3px -3px 6px var(--hi);
+    --dip: inset 2px 2px 4px var(--lo), inset -2px -2px 4px var(--hi);
     color-scheme: light dark;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0C0815;
-      --surface: #160F22;
-      --surface-2: #241A38;
-      --text: #D6C9EE;
-      --strong: #F3EDFD;
-      --muted: #A08CC0;
-      --border: rgba(190, 160, 220, 0.16);
-      --acc: #B39DFB;
-      --acc-soft: rgba(139, 92, 246, 0.18);
-      --ok: #5ADBA2;
-      --ok-soft: rgba(52, 201, 138, 0.14);
-      --danger: #F28AA6;
-      --danger-soft: rgba(232, 106, 138, 0.15);
-      --shadow: none;
+      --bg: #30293F;
+      --groove: #282136;
+      --text: #DCC8FC;
+      --strong: #EEE6FC;
+      --muted: #BAA1D6;
+      --border: rgba(190, 160, 220, 0.18);
+      --acc: #9C70FF;
+      --link: #C4B5FD;
+      --on-acc: #0C0815;
+      --danger: #F7A3B8;
+      --hi: #433D54;
+      --lo: #110C1B;
     }
   }
 
@@ -117,7 +120,7 @@
     overflow-wrap: break-word;
   }
   .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
-  a { color: var(--acc); text-underline-offset: 2px; }
+  a { color: var(--link); text-underline-offset: 2px; }
   a:hover { text-decoration-thickness: 2px; }
   strong { color: var(--strong); font-weight: 600; }
   h1, h2, h3 { color: var(--strong); line-height: 1.25; }
@@ -131,13 +134,13 @@
   :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; border-radius: 4px; }
 
   .skip { position: absolute; left: -9999px; }
-  .skip:focus { left: 16px; top: 12px; background: var(--surface); padding: 0.4rem 0.8rem; z-index: 1; }
+  .skip:focus { left: 16px; top: 12px; background: var(--bg); box-shadow: var(--control); border-radius: 8px; padding: 0.4rem 0.8rem; z-index: 1; }
 
   /* ---- header ---- */
   .masthead { padding-top: 2.5rem; padding-bottom: 1.5rem; }
   .brand { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1.6rem; color: var(--strong); text-decoration: none; font-weight: 650; font-size: 1.05rem; }
-  .brand svg { width: 40px; height: 40px; border-radius: 10px; flex: none; box-shadow: 0 0 0 1px var(--border); }
-  .eyebrow { display: inline-block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--acc); margin: 0 0 0.4rem; }
+  .brand svg { width: 40px; height: 40px; border-radius: 10px; flex: none; box-shadow: var(--control); }
+  .eyebrow { display: inline-block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--link); margin: 0 0 0.4rem; }
   h1 { font-size: clamp(1.9rem, 6vw, 2.5rem); margin: 0 0 0.6rem; letter-spacing: -0.02em; }
   .lede { font-size: 1.08rem; color: var(--text); margin: 0 0 1rem; max-width: 60ch; }
   .meta { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin: 0; padding: 0; list-style: none; font-size: 0.88rem; color: var(--muted); }
@@ -145,24 +148,25 @@
   .meta strong { color: var(--text); font-weight: 600; }
 
   /* ---- the two routes ---- */
-  .options { display: grid; grid-template-columns: 1fr; gap: 0.85rem; margin: 0 0 1rem; }
+  .options { display: grid; grid-template-columns: 1fr; gap: 1.25rem; margin: 0 0 1.5rem; }
   @media (min-width: 680px) { .options { grid-template-columns: 1fr 1fr; } }
-  .option { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.2rem 1.25rem; box-shadow: var(--shadow); }
+  .option { display: flex; flex-direction: column; background: var(--bg); border-radius: 16px; padding: 1.2rem 1.25rem; box-shadow: var(--card); }
   .option > :last-child { margin-bottom: 0; }
-  .option .label { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--acc); margin: 0 0 0.2rem; }
+  .option .label { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--link); margin: 0 0 0.2rem; }
   .option h2 { font-size: 1.15rem; margin-bottom: 0.3rem; }
   .option .when { color: var(--muted); font-size: 0.92rem; margin-bottom: 1rem; }
   .option .grow { flex: 1; }
-  .keep-hint { background: var(--surface-2); border-radius: 12px; padding: 0.75rem 1rem; margin: 0 0 2rem; font-size: 0.95rem; }
+  .keep-hint { background: var(--groove); box-shadow: var(--inset); border-radius: 12px; padding: 0.75rem 1rem; margin: 0 0 2rem; font-size: 0.95rem; }
   .keep-hint p { margin: 0; }
 
   /* ---- sections ---- */
   main > section { padding: 1.75rem 0; border-top: 1px solid var(--border); }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.1rem 1.2rem; margin: 0 0 0.85rem; box-shadow: var(--shadow); }
+  .card { background: var(--bg); border-radius: 14px; padding: 1.1rem 1.2rem; margin: 0 0 1.15rem; box-shadow: var(--card); }
   .card > :last-child { margin-bottom: 0; }
-  .callout { border-left: 3px solid var(--acc); background: var(--acc-soft); border-radius: 0 10px 10px 0; padding: 0.8rem 1rem; margin: 0 0 0.85rem; }
+  .callout { position: relative; background: var(--groove); box-shadow: var(--inset); border-radius: 12px; padding: 0.85rem 1rem 0.85rem 1.6rem; margin: 0 0 1.15rem; }
+  .callout::before { content: ""; position: absolute; left: 0.7rem; top: 0.95rem; bottom: 0.95rem; width: 4px; border-radius: 2px; background: var(--acc); }
   .callout > :last-child { margin-bottom: 0; }
-  .callout.warn { border-left-color: var(--danger); background: var(--danger-soft); }
+  .callout.warn::before { background: var(--danger); }
 
   /* ---- tables: rows stack into cards on a phone ---- */
   table { width: 100%; border-collapse: collapse; font-size: 0.93rem; margin: 0 0 0.85rem; }
@@ -173,22 +177,24 @@
   @media (max-width: 599px) {
     table, caption, thead, tbody, tr, th, td { display: block; }
     thead { position: absolute; left: -9999px; }
-    tbody tr { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 0.4rem 0.2rem; margin-bottom: 0.6rem; }
+    tbody tr { background: var(--bg); box-shadow: var(--control); border-radius: 12px; padding: 0.4rem 0.2rem; margin-bottom: 1rem; }
     tbody th, td { border: 0; padding: 0.3rem 0.8rem; }
     td::before { content: attr(data-label); display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 600; }
     table.pair td::before { display: none; }
     table.pair td { padding-top: 0.15rem; }
   }
-  .chip { display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 0.08rem 0.55rem; border-radius: 999px; margin-right: 0.35rem; white-space: nowrap; }
-  .chip.del { background: var(--danger-soft); color: var(--danger); }
-  .chip.keep { background: var(--surface-2); color: var(--strong); }
+  .chip { display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 0.08rem 0.55rem; border-radius: 999px; margin-right: 0.6rem; white-space: nowrap; }
+  .chip { background: var(--bg); box-shadow: var(--chip); }
+  .chip.del { color: var(--danger); }
+  .chip.keep { color: var(--strong); }
 
   .steps { list-style: none; counter-reset: step; padding: 0; }
   .steps > li { counter-increment: step; position: relative; padding: 0.15rem 0 0 2.6rem; margin: 0 0 0.75rem; min-height: 1.9rem; }
-  .steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 1.9rem; height: 1.9rem; border-radius: 50%; display: grid; place-items: center; background: var(--acc); color: var(--bg); font-weight: 700; font-size: 0.9rem; }
+  .steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 1.9rem; height: 1.9rem; border-radius: 50%; display: grid; place-items: center; background: var(--acc); box-shadow: var(--chip); color: var(--on-acc); font-weight: 700; font-size: 0.9rem; }
 
-  .button { display: inline-block; background: var(--acc); color: var(--bg); text-decoration: none; font-weight: 600; padding: 0.6rem 1.05rem; border-radius: 10px; text-align: center; }
-  .button:hover { text-decoration: none; filter: brightness(1.08); }
+  .button { display: inline-block; background: var(--acc); box-shadow: var(--control); color: var(--on-acc); text-decoration: none; font-weight: 600; padding: 0.65rem 1.15rem; border-radius: 12px; text-align: center; }
+  .button:hover { text-decoration: none; }
+  .button:active { box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.35); }
 
   .path { font-weight: 600; color: var(--strong); white-space: nowrap; }
 
@@ -197,7 +203,8 @@
   footer li { margin: 0; }
 
   @media print {
-    :root { --bg: #fff; --surface: #fff; --surface-2: #fff; --shadow: none; }
+    :root { --bg: #fff; --groove: #fff; --text: #241A38; --strong: #0C0815; --muted: #6F5E94; --link: #6B3FE0; --danger: #B0244A; }
+    * { box-shadow: none !important; }
     .skip, .button { display: none; }
     a { color: inherit; }
   }
@@ -225,7 +232,7 @@
   <ul class="meta">
     <li>App: <strong>Tessera</strong> (Android)</li>
     <li>Developer: <strong>TheSimpleGenius</strong></li>
-    <li>Last updated: <strong><time datetime="2026-11-02">2 November 2026</time></strong></li>
+    <li>Last updated: <strong><time datetime="2026-12-24">24 December 2026</time></strong></li>
   </ul>
 </header>
 
@@ -277,11 +284,12 @@
         <tr><th scope="row">Daily logs and field values</th><td data-label="What happens"><span class="chip del">Deleted</span>from our servers</td></tr>
         <tr><th scope="row">Journal entries</th><td data-label="What happens"><span class="chip del">Deleted</span>from our servers</td></tr>
         <tr><th scope="row">Journal images and voice recordings</th><td data-label="What happens"><span class="chip del">Deleted</span>from our private storage bucket</td></tr>
-        <tr><th scope="row">Day marks and their meanings, tasks, and month titles</th><td data-label="What happens"><span class="chip del">Deleted</span>from our servers</td></tr>
+        <tr><th scope="row">Day marks and their meanings, tasks, notes, and month titles</th><td data-label="What happens"><span class="chip del">Deleted</span>from our servers</td></tr>
         <tr><th scope="row">Your Settings choices, and your answer to &ldquo;How did you hear about the app?&rdquo;</th><td data-label="What happens"><span class="chip del">Deleted</span>from our servers</td></tr>
         <tr><th scope="row">Sync records: what you deleted, each signed-in phone&rsquo;s random ID and last sync, and your storage total</th><td data-label="What happens"><span class="chip del">Deleted</span>from our servers</td></tr>
         <tr><th scope="row">Bug reports you sent while signed in</th><td data-label="What happens"><span class="chip del">Deleted</span>from our servers</td></tr>
         <tr><th scope="row">Usage analytics recorded while you were signed in</th><td data-label="What happens"><span class="chip del">Deleted</span>from our servers</td></tr>
+        <tr><th scope="row">Your Socials profile and photo, who you follow and who follows you, your blocks, the templates you posted, and the reports you sent</th><td data-label="What happens"><span class="chip del">Deleted</span>from our servers</td></tr>
         <tr><th scope="row">Data stored on your device</th><td data-label="What happens"><span class="chip keep">Kept</span><a href="#on-device">see below</a></td></tr>
         <tr><th scope="row">Bug reports sent while signed out</th><td data-label="What happens"><span class="chip keep">Kept</span><a href="#bug-reports">see below</a></td></tr>
         <tr><th scope="row">Usage analytics recorded while signed out</th><td data-label="What happens"><span class="chip keep">Kept</span>until they expire &mdash; <a href="#usage-analytics">see below</a></td></tr>

@@ -7,8 +7,8 @@
 <meta name="description" content="What data the Tessera habit- and event-logging app handles, where it is stored, how long it is kept, and how to delete it. Local-first; sync is optional; no ads and no data sales.">
 <meta name="robots" content="index, follow">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F9F5FE" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0C0815" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F3EEFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#30293F" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://thesimplegenius.github.io/tessera-legal/privacy-policy.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tessera">
@@ -26,7 +26,7 @@
   "name": "Tessera Privacy Policy",
   "description": "What data the Tessera app handles, where it is stored, how long it is kept, and how to delete it.",
   "inLanguage": "en",
-  "dateModified": "2026-11-02",
+  "dateModified": "2026-12-24",
   "about": {
     "@type": "MobileApplication",
     "name": "Tessera",
@@ -50,38 +50,41 @@
 
 <style>
   :root {
-    --bg: #F9F5FE;
-    --surface: #FFFFFF;
-    --surface-2: #F1EAFB;
-    --text: #2E2346;
+    /* The app's Violet Light, in its Soft depth (constants/theme.ts, utils/neu.ts): a surface is the page's own
+       colour, lifted out of it or pressed into it by one light and one shade. */
+    --bg: #F3EEFB;
+    --groove: #EEE7F9;
+    --text: #241A38;
     --strong: #0C0815;
     --muted: #6F5E94;
-    --border: rgba(70, 40, 100, 0.14);
+    --border: rgba(70, 40, 100, 0.18);
     --acc: #6B3FE0;
-    --acc-soft: #EDE5FD;
-    --ok: #17784C;
-    --ok-soft: #DDF4E9;
+    --link: #6B3FE0;
+    --on-acc: #FFFFFF;
     --danger: #B0244A;
-    --danger-soft: #FBE3EA;
-    --shadow: 0 1px 2px rgba(40, 20, 70, 0.05), 0 4px 16px rgba(40, 20, 70, 0.05);
+    --hi: #FAF7FF;
+    --lo: rgba(156, 143, 188, 0.55);
+    --chip: -2px -2px 4px var(--hi), 2px 2px 4px var(--lo);
+    --control: -3px -3px 6px var(--hi), 3px 3px 6px var(--lo);
+    --card: -5px -5px 10px var(--hi), 5px 5px 10px var(--lo);
+    --inset: inset 3px 3px 6px var(--lo), inset -3px -3px 6px var(--hi);
+    --dip: inset 2px 2px 4px var(--lo), inset -2px -2px 4px var(--hi);
     color-scheme: light dark;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0C0815;
-      --surface: #160F22;
-      --surface-2: #241A38;
-      --text: #D6C9EE;
-      --strong: #F3EDFD;
-      --muted: #A08CC0;
-      --border: rgba(190, 160, 220, 0.16);
-      --acc: #B39DFB;
-      --acc-soft: rgba(139, 92, 246, 0.18);
-      --ok: #5ADBA2;
-      --ok-soft: rgba(52, 201, 138, 0.14);
-      --danger: #F28AA6;
-      --danger-soft: rgba(232, 106, 138, 0.15);
-      --shadow: none;
+      --bg: #30293F;
+      --groove: #282136;
+      --text: #DCC8FC;
+      --strong: #EEE6FC;
+      --muted: #BAA1D6;
+      --border: rgba(190, 160, 220, 0.18);
+      --acc: #9C70FF;
+      --link: #C4B5FD;
+      --on-acc: #0C0815;
+      --danger: #F7A3B8;
+      --hi: #433D54;
+      --lo: #110C1B;
     }
   }
 
@@ -95,7 +98,7 @@
     overflow-wrap: break-word;
   }
   .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
-  a { color: var(--acc); text-underline-offset: 2px; }
+  a { color: var(--link); text-underline-offset: 2px; }
   a:hover { text-decoration-thickness: 2px; }
   strong { color: var(--strong); font-weight: 600; }
   h1, h2, h3 { color: var(--strong); line-height: 1.25; }
@@ -109,13 +112,13 @@
   :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; border-radius: 4px; }
 
   .skip { position: absolute; left: -9999px; }
-  .skip:focus { left: 16px; top: 12px; background: var(--surface); padding: 0.4rem 0.8rem; z-index: 1; }
+  .skip:focus { left: 16px; top: 12px; background: var(--bg); box-shadow: var(--control); border-radius: 8px; padding: 0.4rem 0.8rem; z-index: 1; }
 
   /* ---- header ---- */
   .masthead { padding-top: 2.5rem; padding-bottom: 1.5rem; }
   .brand { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1.6rem; color: var(--strong); text-decoration: none; font-weight: 650; font-size: 1.05rem; }
-  .brand svg { width: 40px; height: 40px; border-radius: 10px; flex: none; box-shadow: 0 0 0 1px var(--border); }
-  .eyebrow { display: inline-block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--acc); margin: 0 0 0.4rem; }
+  .brand svg { width: 40px; height: 40px; border-radius: 10px; flex: none; box-shadow: var(--control); }
+  .eyebrow { display: inline-block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--link); margin: 0 0 0.4rem; }
   h1 { font-size: clamp(1.9rem, 6vw, 2.5rem); margin: 0 0 0.6rem; letter-spacing: -0.02em; }
   .lede { font-size: 1.08rem; color: var(--text); margin: 0 0 1rem; max-width: 60ch; }
   .meta { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin: 0; padding: 0; list-style: none; font-size: 0.88rem; color: var(--muted); }
@@ -123,16 +126,16 @@
   .meta strong { color: var(--text); font-weight: 600; }
 
   /* ---- summary cards ---- */
-  .summary { display: grid; grid-template-columns: 1fr; gap: 0.75rem; margin: 0 0 1.25rem; padding: 0; list-style: none; }
+  .summary { display: grid; grid-template-columns: 1fr; gap: 1.15rem; margin: 0 0 1.5rem; padding: 0; list-style: none; }
   @media (min-width: 600px) { .summary { grid-template-columns: 1fr 1fr; } }
-  .summary li { margin: 0; display: flex; gap: 0.8rem; align-items: flex-start; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1rem 1.05rem; box-shadow: var(--shadow); }
-  .summary .ic { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--acc-soft); color: var(--acc); }
+  .summary li { margin: 0; display: flex; gap: 0.8rem; align-items: flex-start; background: var(--bg); border-radius: 14px; padding: 1rem 1.05rem; box-shadow: var(--card); }
+  .summary .ic { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--bg); box-shadow: var(--dip); color: var(--link); }
   .summary .ic svg { width: 18px; height: 18px; }
   .summary h3 { margin: 0.1rem 0 0.2rem; }
   .summary p { margin: 0; font-size: 0.94rem; }
 
   /* ---- contents ---- */
-  .toc { background: var(--surface-2); border-radius: 14px; padding: 1rem 1.15rem; margin: 0 0 2rem; }
+  .toc { background: var(--groove); box-shadow: var(--inset); border-radius: 14px; padding: 1rem 1.15rem; margin: 0 0 2rem; }
   .toc h2 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 0.5rem; }
   .toc ol { margin: 0; padding-left: 1.3rem; columns: 1; column-gap: 2rem; font-size: 0.95rem; }
   @media (min-width: 600px) { .toc ol { columns: 2; } }
@@ -142,13 +145,14 @@
 
   /* ---- sections ---- */
   main > section { padding: 1.75rem 0; border-top: 1px solid var(--border); }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.1rem 1.2rem; margin: 0 0 0.85rem; box-shadow: var(--shadow); }
+  .card { background: var(--bg); border-radius: 14px; padding: 1.1rem 1.2rem; margin: 0 0 1.15rem; box-shadow: var(--card); }
   .card > :last-child { margin-bottom: 0; }
   .card h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.6rem; }
-  .tag { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.02em; padding: 0.12rem 0.55rem; border-radius: 999px; background: var(--acc-soft); color: var(--acc); white-space: nowrap; }
-  .callout { border-left: 3px solid var(--acc); background: var(--acc-soft); border-radius: 0 10px 10px 0; padding: 0.8rem 1rem; margin: 0 0 0.85rem; }
+  .tag { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.02em; padding: 0.12rem 0.55rem; border-radius: 999px; background: var(--bg); box-shadow: var(--chip); color: var(--link); white-space: nowrap; }
+  .callout { position: relative; background: var(--groove); box-shadow: var(--inset); border-radius: 12px; padding: 0.85rem 1rem 0.85rem 1.6rem; margin: 0 0 1.15rem; }
+  .callout::before { content: ""; position: absolute; left: 0.7rem; top: 0.95rem; bottom: 0.95rem; width: 4px; border-radius: 2px; background: var(--acc); }
   .callout > :last-child { margin-bottom: 0; }
-  .callout.warn { border-left-color: var(--danger); background: var(--danger-soft); }
+  .callout.warn::before { background: var(--danger); }
 
   /* ---- tables: rows stack into cards on a phone ---- */
   table { width: 100%; border-collapse: collapse; font-size: 0.93rem; margin: 0 0 0.85rem; }
@@ -159,28 +163,30 @@
   @media (max-width: 599px) {
     table, caption, thead, tbody, tr, th, td { display: block; }
     thead { position: absolute; left: -9999px; }
-    tbody tr { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 0.4rem 0.2rem; margin-bottom: 0.6rem; }
+    tbody tr { background: var(--bg); box-shadow: var(--control); border-radius: 12px; padding: 0.4rem 0.2rem; margin-bottom: 1rem; }
     tbody th, td { border: 0; padding: 0.3rem 0.8rem; }
     td::before { content: attr(data-label); display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 600; }
   }
 
   /* ---- lists ---- */
-  .choices { margin: 0 0 0.85rem; display: grid; gap: 0.5rem; }
-  .choices div { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 0.7rem 0.95rem; }
+  .choices { margin: 0 0 1.15rem; display: grid; gap: 1rem; }
+  .choices div { background: var(--bg); box-shadow: var(--control); border-radius: 12px; padding: 0.7rem 0.95rem; }
   .choices dt { font-weight: 600; color: var(--strong); }
   .choices dd { margin: 0.15rem 0 0; }
   .nope { list-style: none; padding: 0; }
   .nope li { position: relative; padding-left: 1.7rem; }
-  .nope li::before { content: ""; position: absolute; left: 0.15rem; top: 0.45em; width: 0.95rem; height: 0.95rem; border-radius: 50%; background: var(--danger-soft); }
+  .nope li::before { content: ""; position: absolute; left: 0.15rem; top: 0.45em; width: 0.95rem; height: 0.95rem; border-radius: 50%; background: var(--bg); box-shadow: var(--chip); }
   .nope li::after { content: "\00D7"; position: absolute; left: 0.15rem; top: 0.45em; width: 0.95rem; line-height: 0.95rem; text-align: center; font-size: 0.85rem; font-weight: 700; color: var(--danger); }
   .steps { list-style: none; counter-reset: step; padding: 0; }
   .steps > li { counter-increment: step; position: relative; padding: 0 0 0 2.6rem; margin: 0 0 0.9rem; min-height: 1.9rem; }
-  .steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 1.9rem; height: 1.9rem; border-radius: 50%; display: grid; place-items: center; background: var(--acc); color: var(--bg); font-weight: 700; font-size: 0.9rem; }
+  .steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 1.9rem; height: 1.9rem; border-radius: 50%; display: grid; place-items: center; background: var(--acc); box-shadow: var(--chip); color: var(--on-acc); font-weight: 700; font-size: 0.9rem; }
 
-  .button { display: inline-block; background: var(--acc); color: var(--bg); text-decoration: none; font-weight: 600; padding: 0.6rem 1.05rem; border-radius: 10px; }
-  .button:hover { text-decoration: none; filter: brightness(1.08); }
-  .button.ghost { background: transparent; color: var(--acc); border: 1px solid var(--border); }
-  .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.4rem 0 0.85rem; }
+  .button { display: inline-block; background: var(--acc); box-shadow: var(--control); color: var(--on-acc); text-decoration: none; font-weight: 600; padding: 0.65rem 1.15rem; border-radius: 12px; }
+  .button:hover { text-decoration: none; }
+  .button:active { box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.35); }
+  .button.ghost { background: var(--bg); color: var(--strong); }
+  .button.ghost:active { box-shadow: var(--inset); }
+  .actions { display: flex; flex-wrap: wrap; gap: 1rem; margin: 0.6rem 0 1.15rem; }
 
   kbd, .path { font: inherit; font-weight: 600; color: var(--strong); white-space: nowrap; }
 
@@ -189,7 +195,8 @@
   footer li { margin: 0; }
 
   @media print {
-    :root { --bg: #fff; --surface: #fff; --surface-2: #fff; --shadow: none; }
+    :root { --bg: #fff; --groove: #fff; --text: #241A38; --strong: #0C0815; --muted: #6F5E94; --link: #6B3FE0; --danger: #B0244A; }
+    * { box-shadow: none !important; }
     .toc, .skip, .actions { display: none; }
     main > section { break-inside: avoid-page; }
     a { color: inherit; }
@@ -218,7 +225,7 @@
   <ul class="meta">
     <li>App: <strong>Tessera</strong> (Android)</li>
     <li>Developer: <strong>TheSimpleGenius</strong></li>
-    <li>Last updated: <strong><time datetime="2026-11-26">26 November 2026</time></strong></li>
+    <li>Last updated: <strong><time datetime="2026-12-24">24 December 2026</time></strong></li>
   </ul>
 </header>
 
@@ -271,7 +278,7 @@
       </thead>
       <tbody>
         <tr>
-          <th scope="row">Activities, daily logs, journal entries, images, voice recordings and captions, day marks, tasks, month titles, app preferences</th>
+          <th scope="row">Activities, daily logs, journal entries, images, voice recordings and captions, day marks, tasks, notes, month titles, app preferences</th>
           <td data-label="Where it is stored">Your device (on a computer: your browser, or the desktop app)</td>
           <td data-label="When">Always</td>
           <td data-label="How long it is kept">Until you clear it, uninstall the app, or clear the website&rsquo;s data in your browser</td>
@@ -360,13 +367,23 @@
       <h3>On our servers <span class="tag">Only if you sign in</span></h3>
       <ul>
         <li>Your email address (used as your account identifier)</li>
-        <li>The same activities, logs, journal text, journal images, voice recordings and captions, day marks and their meanings, tasks, and month titles as above, synced so they are available on your other devices</li>
+        <li>The same activities, logs, journal text, journal images, voice recordings and captions, day marks and their meanings, tasks, notes, and month titles as above, synced so they are available on your other devices</li>
         <li>Your choices in Settings (for example your theme, icon size and daily reminder), so they follow your account, and your answer to &ldquo;How did you hear about the app?&rdquo; if you gave one</li>
         <li>A record of each item you delete (which item and when, not what it contained), so the deletion reaches your other devices</li>
         <li>For each phone signed in to your account: a random ID the app creates, which sync features that version of the app supports, and when it last synced. No device model or other hardware detail is included</li>
         <li>The total size of your synced data, used to apply a storage limit to each account</li>
       </ul>
-      <p>Sync data is stored with <a href="https://supabase.com/privacy">Supabase</a>. Every record is scoped to your account: row-level security ensures no other user can read or modify your data. Journal images and voice recordings are stored in a private bucket accessible only to your account via short-lived signed URLs.</p>
+      <p>Sync data is stored with <a href="https://supabase.com/privacy">Supabase</a>. Every record is scoped to your account: row-level security ensures no other user can read or modify your data, except the logs you choose to share (see <a href="#socials">Socials</a> below). Journal images and voice recordings are stored in a private bucket accessible only to your account via short-lived signed URLs.</p>
+    </div>
+
+    <div class="card" id="socials">
+      <h3>Socials <span class="tag">Only if you set up a profile</span></h3>
+      <p>Socials lets people you approve see activities you choose to share. If you set it up, we store your handle, your display name, your profile photo if you add one, who you follow and who follows you, the requests waiting, the requests you declined in the last week, and who you have blocked. We also count how many handles you look up each day, to stop anyone collecting them.</p>
+      <p>Nothing you log is shared until you turn on &ldquo;Share with followers&rdquo; for an activity. People you have approved then see that activity&rsquo;s name, icon, colour and sub-type names, and the fields you leave on, for logs from that day on. They never see your journal, journal photos, voice recordings, day marks, tasks, notes or plans, or any activity you have not shared. Turning sharing off, removing a follower or blocking someone stops them seeing it; it cannot take back what they have already read or copied.</p>
+      <p>Anyone signed in who types your exact handle can see your handle, display name and photo. Lists of who follows whom are visible only to the account they belong to.</p>
+      <p><strong>Profile photos:</strong> a photo you choose is made smaller and stripped of its location and camera details on your phone, then sent to Google Cloud Vision, which checks it for sexual or violent content. If it passes, it is stored at a public web address. If it does not, it is deleted.</p>
+      <p><strong>Templates:</strong> if you post an activity as a template, anyone signed in can see and copy its name, icon, colour, fields, options and your description. Your logs are never part of it. It carries your handle, display name and photo only if you choose to show them; otherwise it is anonymous to everyone but us. We store who posted it and which accounts have used it, to count uses. You can take it down at any time; copies people have already made stay theirs. If we take a template down, we keep it, unseen by anyone else, until you delete your account, so the same one is not posted again.</p>
+      <p><strong>Reports:</strong> if you report a person, a photo, a log or a template, we store who sent the report, who and what it is about, the reason and any note you add, so we can review it. We may look at the shared log a report names. The person reported is not told.</p>
     </div>
 
     <div class="card" id="voice-recordings">
@@ -437,7 +454,7 @@
       <li>No tracking across other apps or websites</li>
       <li>No advertising identifiers</li>
       <li>No location data</li>
-      <li>No contacts, photos or audio (other than images and voice recordings you add to journal entries yourself), or other device data beyond the model, Android version and language setting described above</li>
+      <li>No contacts, photos or audio (other than images and voice recordings you add to journal entries yourself, and a profile photo if you choose one), or other device data beyond the model, Android version and language setting described above</li>
     </ul>
   </section>
 
@@ -449,7 +466,7 @@
     </div>
     <div class="card">
       <h3>Account deletion</h3>
-      <p>Available in-app: <span class="path">Settings &rarr; Delete account</span>. This permanently deletes your account, all synced records, all uploaded images and voice recordings, any bug reports you sent while signed in, and the usage analytics recorded while you were signed in from our servers. It cannot be undone. Data on your device is kept unless you clear it separately.</p>
+      <p>Available in-app: <span class="path">Settings &rarr; Delete account</span>. This permanently deletes your account, all synced records, all uploaded images and voice recordings, any bug reports you sent while signed in, and the usage analytics recorded while you were signed in, your Socials profile and photo, who you follow and who follows you, your blocks, the templates you posted, and the reports you sent from our servers. It cannot be undone. Data on your device is kept unless you clear it separately.</p>
     </div>
     <div class="card">
       <h3>Bug reports</h3>
@@ -475,7 +492,7 @@
 
   <section id="delete-account" aria-labelledby="delete-account-h">
     <h2 id="delete-account-h">Delete your Tessera account</h2>
-    <p>To delete your account and all data associated with it (activities, logs, journal entries, uploaded images and voice recordings, bug reports sent while signed in, and usage analytics recorded while signed in):</p>
+    <p>To delete your account and all data associated with it (activities, logs, journal entries, uploaded images and voice recordings, bug reports sent while signed in, usage analytics recorded while signed in, and your Socials profile, photo, follows, blocks, templates and reports):</p>
     <ol class="steps">
       <li>Open Tessera and go to <span class="path">Settings &rarr; Delete account</span>, then confirm. Deletion is immediate and permanent.</li>
       <li>If you can no longer access the app, email <a href="mailto:support.tessera@gmail.com?subject=Delete%20my%20Tessera%20account">support.tessera@gmail.com</a> from the email address on your account with the subject &ldquo;Delete my Tessera account&rdquo;. Requests are honoured within 30 days.</li>
